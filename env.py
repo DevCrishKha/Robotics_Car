@@ -71,7 +71,7 @@ class RobotEnv(gym.Env):
 
         self.old_distance = self.distance  
 
-        self.step_distance = np.linalg.norm(self.old_distance[:2] - self.distance[:2])
+        self.step_distance = self.old_distance - self.distance
 
     #           </{<< Gymnasium Env __init__() >>}>
     #------------------------------------------------------------------------------------
@@ -133,7 +133,7 @@ class RobotEnv(gym.Env):
 
         self.angle = np.abs(get_angle_between(car_vector, target_vector))
 
-        self.step_distance = np.linalg.norm(self.old_distance[:2] - self.distance[:2])
+        self.step_distance = self.old_distance - self.distance
 
         reward = -self.angle
         
@@ -141,7 +141,7 @@ class RobotEnv(gym.Env):
         if self.angle <= 0.02:
             reward += 5
             print(f"\nAngle < 0.02")
-            reward += np.linalg.norm(self.old_distance[:2] - self.distance[:2]) 
+            reward += self.step_distance
             reward -= np.abs(action[0] - action[1])*2
             reward += np.abs(action[0] + action[1])
         # When angle > 0.2 motivate motors to move in opposite direction 
