@@ -1,0 +1,155 @@
+{
+  "version": "1.0.0",
+  "viewport": {
+    "x": -301.8007448329622,
+    "y": -1161.9806976704294,
+    "zoom": 0.9195590475551838
+  },
+  "scope": {
+    "type": "root",
+    "path": ""
+  },
+  "folders": {
+    "assets": {
+      "x": -2164.25,
+      "y": 673.043,
+      "width": 600,
+      "height": 450,
+      "isCollapsed": false
+    },
+    "src": {
+      "x": -2257.48,
+      "y": 83.2054,
+      "width": 600,
+      "height": 450,
+      "isCollapsed": false
+    },
+    "src/car_2": {
+      "x": -2159.69,
+      "y": 1226.05,
+      "width": 600,
+      "height": 450,
+      "isCollapsed": false
+    },
+    "__pycache__": {
+      "x": 60,
+      "y": 610,
+      "width": 600,
+      "height": 450,
+      "isCollapsed": false
+    }
+  },
+  "files": {
+    "assets/robot.xml": {
+      "x": 60,
+      "y": 60,
+      "width": 340,
+      "height": 260,
+      "isCollapsed": false
+    },
+    "env.py": {
+      "x": 273.189,
+      "y": 63.3468,
+      "width": 1170,
+      "height": 2137,
+      "isCollapsed": false
+    },
+    "main.py": {
+      "x": -239.199,
+      "y": 77.8196,
+      "width": 340,
+      "height": 260,
+      "isCollapsed": false
+    },
+    "my_mqtt_client.py": {
+      "x": 60,
+      "y": 60,
+      "width": 340,
+      "height": 260,
+      "isCollapsed": false
+    },
+    "README.md": {
+      "x": -1431.78,
+      "y": 324.355,
+      "width": 340,
+      "height": 260,
+      "isCollapsed": false
+    },
+    "requirements.txt": {
+      "x": -1471.45,
+      "y": 17.5295,
+      "width": 340,
+      "height": 260,
+      "isCollapsed": false
+    },
+    "simulate.py": {
+      "x": 2805.8,
+      "y": 86.224,
+      "width": 1170,
+      "height": 1057,
+      "isCollapsed": false
+    },
+    "src/car_2/__init__.py": {
+      "x": 127.37,
+      "y": 122.246,
+      "width": 340,
+      "height": 260,
+      "isCollapsed": false
+    },
+    "train.py": {
+      "x": 1550.23,
+      "y": 57.5714,
+      "width": 470,
+      "height": 985,
+      "isCollapsed": false
+    }
+  },
+  "components": {
+    "env.py::Gymnasium Env __init__()": {
+      "x": 35.5434,
+      "y": 29.0717
+    },
+    "env.py::.reset()": {
+      "x": 41.7551,
+      "y": 712.133
+    },
+    "env.py::.step()": {
+      "x": 35,
+      "y": 992
+    },
+    "env.py::.get_obsrvation()": {
+      "x": 35,
+      "y": 1558
+    },
+    "env.py::Additional Methods": {
+      "x": 36.5278,
+      "y": 1825.83
+    },
+    "simulate.py::Global Entities": {
+      "x": 26.414,
+      "y": 18.4334
+    },
+    "simulate.py::Viewer loop()": {
+      "x": 32.8535,
+      "y": 501.312
+    },
+    "train.py::Training": {
+      "x": 16.9839,
+      "y": 97.506
+    },
+    "train.py::Training With Simulation": {
+      "x": 17.8883,
+      "y": 529.15
+    }
+  },
+  "wires": [],
+  "codeEditorSettings": {
+    "fontSize": 14,
+    "tabSize": 2,
+    "wordWrap": "off",
+    "lineNumbers": "on",
+    "minimap": false,
+    "theme": "vs-dark"
+  },
+  "savedAt": "2026-12-06T16:38:24.451Z"
+}

@@ -1,0 +1,82 @@
+{
+  "name": "Auzy-Keyword-Marker",
+  "fileName": "train.py",
+  "fileUri": "file:///c%3A/Users/DEV%20CRISH/Desktop/Mujoco/Car-2/train.py",
+  "savedAt": "2026-12-06T17:49:06.645Z",
+  "tags": [
+    {
+      "id": "tag_1796382514862_hphx4",
+      "word": "with viewer.launch_passive(env.envs[0].unwrapped.model, env.envs[0].unwrapped.data) as passive_viewer:\r\n# with viewer.launch_passive(env.unwrapped.model, env.unwrapped.data) as passive_viewer:\r\n\r\n    # Wrap step so the viewer picks up every new state\r\n    original_step = env.step\r\n\r\n    def step_with_sync(action):\r\n        # obs, reward, terminated, truncated, info = original_step(action)\r\n        obs, reward, dones, info = original_step(action)\r\n        if passive_viewer.is_running():\r\n            passive_viewer.sync()          # <-- pushes updated MjData to the render thread\r\n        return obs, reward, dones, info\r\n\r\n    env.step = step_with_sync\r\n\r\n    model.learn(total_timesteps=1000000)\r\n\r\nmodel.save(\"PPO_Robot_3\")\r\nprint(\"✅ Done Training.\")",
+      "title": "Training With Simulation",
+      "range": {
+        "startLine": 31,
+        "startCharacter": 0,
+        "endLine": 49,
+        "endCharacter": 3499
+      },
+      "category": "code-block",
+      "description": "You cannot run simulation for all the 4 environments you can run for only any one."
+    },
+    {
+      "id": "tag_1796383685936_rg0yl",
+      "word": "n_envs=4",
+      "title": "n_env",
+      "range": {
+        "startLine": 9,
+        "startCharacter": 48,
+        "endLine": 9,
+        "endCharacter": 56
+      },
+      "category": "variable",
+      "variableSubType": "Input",
+      "description": ""
+    },
+    {
+      "id": "tag_1796382743804_3hqov",
+      "word": "from stable_baselines3 import PPO\r\nfrom stable_baselines3.common.monitor import Monitor\r\nfrom stable_baselines3.common.env_util import make_vec_env\r\nimport mujoco.viewer as viewer\r\n\r\nfrom env import RobotEnv\r\n\r\n# Create 4 parallel environments for faster, more diverse training\r\nenv = make_vec_env(lambda: Monitor(RobotEnv()), n_envs=4)\r\n\r\nmodel = PPO(\r\n    policy=\"MlpPolicy\",\r\n    env=env, \r\n    verbose=1,\r\n)\r\n\r\n#\r\n#   THE SIMULATION CODE DIFFERS HERE\r\n#\r\n\r\n# model.learn(total_timesteps=10_00_000)\r\n\r\n# model.save(\"PPO_Robot\")\r\n\r\n# print(\"✅ Done Training.\")",
+      "title": "Training Code",
+      "range": {
+        "startLine": 1,
+        "startCharacter": 0,
+        "endLine": 25,
+        "endCharacter": 27
+      },
+      "category": "code-block",
+      "description": ""
+    },
+    {
+      "id": "tag_1796567946877_7y08v",
+      "word": "total_timesteps=1000000",
+      "title": "",
+      "range": {
+        "startLine": 46,
+        "startCharacter": 16,
+        "endLine": 46,
+        "endCharacter": 39
+      },
+      "category": "variable",
+      "variableSubType": "Input",
+      "description": ""
+    },
+    {
+      "id": "tag_1796568015330_czkix",
+      "word": "PPO_Robot_",
+      "title": "",
+      "range": {
+        "startLine": 48,
+        "startCharacter": 12,
+        "endLine": 48,
+        "endCharacter": 22
+      },
+      "category": "variable",
+      "variableSubType": "Default",
+      "defaultValues": [
+        "PPO_Robot",
+        "PPO_Robot_2",
+        "PPO_Robot_3",
+        "PPO_Robot_4"
+      ],
+      "description": ""
+    }
+  ]
+}

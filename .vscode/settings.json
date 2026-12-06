@@ -1,0 +1,15 @@
+{
+ "files.exclude": {
+  "**/.git": true,
+  "**/.venv": true,
+  "**/uv.lock": true,
+  "**/.python-version": true,
+  "**/src": true,
+  "**/pyproject.toml": true,
+  "**/external-vscode-extension": true,
+  "**/README.md": true,
+  "**/my_mqtt_client.py": true,
+  "**/.gitignore": false,
+  "**/settings.json": false
+}   
+}   

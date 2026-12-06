@@ -1,0 +1,90 @@
+<mujoco model="autonomous_goal_seeking_car">
+  <compiler angle="radian" coordinate="local" inertiafromgeom="true" autolimits="true"/>
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast" cone="elliptic" impratio="10"/>
+  <size njmax="2000" nconmax="500"/>
+
+  <default>
+    <joint damping="0.15" armature="0.02" frictionloss="0.02"/>
+    <geom condim="3" friction="1.0 0.02 0.002" solref="0.01 1" solimp="0.9 0.95 0.001"/>
+    <default class="wheel">
+      <geom type="cylinder" size="0.105 0.045" euler="1.57079632679 0 0" condim="6" friction="1.4 0.02 0.002" rgba="0.08 0.08 0.09 1"/>
+      <joint type="hinge" axis="0 1 0" damping="0.08" armature="0.015" frictionloss="0.01" limited="false"/>
+    </default>
+  </default>
+
+  <asset>
+    <texture name="grid" type="2d" builtin="checker" width="512" height="512" rgb1="0.18 0.20 0.22" rgb2="0.23 0.25 0.27"/>
+    <material name="ground_mat" texture="grid" texrepeat="20 20" texuniform="true" reflectance="0.05"/>
+  </asset>
+
+  <worldbody>
+    <light name="key_light" pos="0 -3 6" dir="0 0 -1" diffuse="0.8 0.8 0.8"/>
+    <geom name="ground" type="plane" size="20 20 0.1" material="ground_mat"/>
+    <camera name="tracking_camera" mode="trackcom" pos="0 -4 3" xyaxes="1 0 0 0 0.6 0.8"/>
+
+    <!-- Chassis reference frame is at the vehicle's center, with +X forward. -->
+    <body name="chassis" pos="0 0 0.18">
+      <freejoint name="chassis_free"/>
+      <inertial pos="0 0 0" mass="8.0" diaginertia="0.18 0.42 0.52"/>
+      <geom name="chassis_collision" type="box" pos="0 0 0" size="0.34 0.13 0.075" mass="0" rgba="0.12 0.32 0.75 1"/>
+      <geom name="cabin_visual" type="box" pos="-0.015 0 0.105" size="0.17 0.145 0.065" mass="0" rgba="0.25 0.55 0.85 1"/>
+      <geom name="front_bumper" type="box" pos="0.355 0 0.005" size="0.035 0.205 0.035" mass="0" rgba="0.08 0.08 0.09 1"/>
+      <geom name="rear_bumper" type="box" pos="-0.355 0 0.005" size="0.035 0.205 0.035" mass="0" rgba="0.08 0.08 0.09 1"/>
+
+      <!-- Front left driven wheel. -->
+      <body name="front_left_wheel" pos="0.23 0.24 -0.075">
+        <joint name="wheel_fl" class="wheel"/>
+        <geom name="tire_fl" class="wheel"/>
+      </body>
+      <!-- Front right driven wheel. -->
+      <body name="front_right_wheel" pos="0.23 -0.24 -0.075">
+        <joint name="wheel_fr" class="wheel"/>
+        <geom name="tire_fr" class="wheel"/>
+      </body>
+      <!-- Rear left driven wheel. -->
+      <body name="rear_left_wheel" pos="-0.23 0.24 -0.075">
+        <joint name="wheel_rl" class="wheel"/>
+        <geom name="tire_rl" class="wheel"/>
+      </body>
+      <!-- Rear right driven wheel. -->
+      <body name="rear_right_wheel" pos="-0.23 -0.24 -0.075">
+        <joint name="wheel_rr" class="wheel"/>
+        <geom name="tire_rr" class="wheel"/>
+      </body>
+
+      <!-- Useful observation / reference sites. -->
+      <site name="vehicle_origin" pos="0 0 0" size="0.012" rgba="1 1 1 1"/>
+      <site name="front_reference" pos="0.34 0 0" size="0.012" rgba="1 0 0 1"/>
+      <site name="rear_reference" pos="-0.34 0 0" size="0.012" rgba="0 0 1 1"/>
+      <site name="imu_site" pos="0 0 0.12" size="0.01" rgba="0 1 0 1"/>
+    </body>
+
+    <body name="target" mocap="true" pos="3 0 0.05">
+      <geom name="target_marker"
+            type="cylinder"
+            size="0.15 0.025"
+            rgba="1 0.1 0.1 0.8"
+            contype="0"
+            conaffinity="0"/>
+  </body>
+  </worldbody>
+
+  <actuator>
+    <!-- 4-wheel torque motors; control values are N.m. -->
+    <motor name="drive_fl_act" joint="wheel_fl" ctrlrange="-8 8" forcerange="-8 8" gear="1"/>
+    <motor name="drive_fr_act" joint="wheel_fr" ctrlrange="-8 8" forcerange="-8 8" gear="1"/>
+    <motor name="drive_rl_act" joint="wheel_rl" ctrlrange="-8 8" forcerange="-8 8" gear="1"/>
+    <motor name="drive_rr_act" joint="wheel_rr" ctrlrange="-8 8" forcerange="-8 8" gear="1"/>
+  </actuator>
+
+  <sensor>
+    <framepos name="chassis_position" objtype="body" objname="chassis"/>
+    <framequat name="chassis_orientation" objtype="body" objname="chassis"/>
+    <framelinvel name="chassis_linear_velocity" objtype="body" objname="chassis"/>
+    <frameangvel name="chassis_angular_velocity" objtype="body" objname="chassis"/>
+    <jointvel name="wheel_fl_velocity" joint="wheel_fl"/>
+    <jointvel name="wheel_fr_velocity" joint="wheel_fr"/>
+    <jointvel name="wheel_rl_velocity" joint="wheel_rl"/>
+    <jointvel name="wheel_rr_velocity" joint="wheel_rr"/>
+  </sensor>
+</mujoco>
