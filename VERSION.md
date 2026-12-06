@@ -1,13 +1,16 @@
 In this version:
 1. We are adding angle-reward along with its actuator-force reward first
-   Then as angle < 0.2 we add distance-step-reward & actuatorf-force reward
+   Then as angle < 0.2 we add positive step-distance-reward & negative actuatorf-force reward for spin to motivated it not to spin and inc the angle after angle is decreased
 
 2. Then as distance < 0.5 give huge reward +100
 
 3. mj_steps = 10
    total env.steps() = 1000
 
-4. Name PPO_Robot_3
+4. total_timesteps = 1500000
+   n_evs = 5
+
+5. Name PPO_Robot_3 (Sorry the last version is PPO_Robot not PPO_Robot_3)
 
 Calculating distance-step-reward
 

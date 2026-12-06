@@ -48,7 +48,7 @@ class RobotEnv(gym.Env):
         #         The input to the Neural Network
         #--------------------------------------------------------
         self.observation_space = spaces.Box(
-            shape = (8,),
+            shape = (9,),
             low = -np.inf,
             high = np.inf,
             dtype = np.float32
@@ -69,7 +69,9 @@ class RobotEnv(gym.Env):
 
         self.angle = np.positive(get_angle_between(car_vector, target_vector))
 
-        self.old_distance = self.distance        
+        self.old_distance = self.distance  
+
+        self.step_distance = np.linalg.norm(self.old_distance[:2] - self.distance[:2])
 
     #           </{<< Gymnasium Env __init__() >>}>
     #------------------------------------------------------------------------------------
@@ -131,15 +133,18 @@ class RobotEnv(gym.Env):
 
         self.angle = np.abs(get_angle_between(car_vector, target_vector))
 
+        self.step_distance = np.linalg.norm(self.old_distance[:2] - self.distance[:2])
+
         reward = -self.angle
         
         # When angle < 0.2 add reward as distance closes & motivate motors to move in same direction
         if self.angle <= 0.02:
             reward += 5
             print(f"\nAngle < 0.02")
-            reward += self.old_distance - self.distance 
-            reward += np.abs(action[0] + action[1]) 
-        # When angle > 0.2 motivate motors to move in opposite direction
+            reward += np.linalg.norm(self.old_distance[:2] - self.distance[:2]) 
+            reward -= np.abs(action[0] - action[1])*2
+            reward += np.abs(action[0] + action[1])
+        # When angle > 0.2 motivate motors to move in opposite direction 
         else:
             reward += np.abs(action[0] - action[1])
 
@@ -179,7 +184,7 @@ class RobotEnv(gym.Env):
             np.array([self.data.actuator_force[0], self.data.actuator_force[1]], dtype=np.float32),
             self.data.xpos[self.chassis_id][:2],
             self.data.xpos[self.target_id][:2],
-            np.array([self.distance, self.angle], dtype=np.float32),
+            np.array([self.angle, self.distance, self.step_distance], dtype=np.float32),
         ]).astype(np.float32)
 
     #     </{<< .get_obsrvation() >>}>

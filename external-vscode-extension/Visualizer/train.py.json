@@ -2,11 +2,11 @@
   "name": "Auzy-Keyword-Marker",
   "fileName": "train.py",
   "fileUri": "file:///c%3A/Users/DEV%20CRISH/Desktop/Mujoco/Car-2/train.py",
-  "savedAt": "2026-12-06T17:49:06.645Z",
+  "savedAt": "2026-12-06T19:39:01.497Z",
   "tags": [
     {
       "id": "tag_1796382514862_hphx4",
-      "word": "with viewer.launch_passive(env.envs[0].unwrapped.model, env.envs[0].unwrapped.data) as passive_viewer:\r\n# with viewer.launch_passive(env.unwrapped.model, env.unwrapped.data) as passive_viewer:\r\n\r\n    # Wrap step so the viewer picks up every new state\r\n    original_step = env.step\r\n\r\n    def step_with_sync(action):\r\n        # obs, reward, terminated, truncated, info = original_step(action)\r\n        obs, reward, dones, info = original_step(action)\r\n        if passive_viewer.is_running():\r\n            passive_viewer.sync()          # <-- pushes updated MjData to the render thread\r\n        return obs, reward, dones, info\r\n\r\n    env.step = step_with_sync\r\n\r\n    model.learn(total_timesteps=1000000)\r\n\r\nmodel.save(\"PPO_Robot_3\")\r\nprint(\"✅ Done Training.\")",
+      "word": "with viewer.launch_passive(env.envs[0].unwrapped.model, env.envs[0].unwrapped.data) as passive_viewer:\r\n# with viewer.launch_passive(env.unwrapped.model, env.unwrapped.data) as passive_viewer:\r\n\r\n    # Wrap step so the viewer picks up every new state\r\n    original_step = env.step\r\n\r\n    def step_with_sync(action):\r\n        # obs, reward, terminated, truncated, info = original_step(action)\r\n        obs, reward, dones, info = original_step(action)\r\n        if passive_viewer.is_running():\r\n            passive_viewer.sync()          # <-- pushes updated MjData to the render thread\r\n        return obs, reward, dones, info\r\n\r\n    env.step = step_with_sync\r\n\r\n    model.learn(total_timesteps=1500000)\r\n\r\nmodel.save(\"PPO_Robot_3\")\r\nprint(\"✅ Done Training.\")",
       "title": "Training With Simulation",
       "range": {
         "startLine": 31,
@@ -46,7 +46,7 @@
     },
     {
       "id": "tag_1796567946877_7y08v",
-      "word": "total_timesteps=1000000",
+      "word": "total_timesteps=1500000",
       "title": "",
       "range": {
         "startLine": 46,

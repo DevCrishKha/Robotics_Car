@@ -44,7 +44,7 @@ with viewer.launch_passive(env.envs[0].unwrapped.model, env.envs[0].unwrapped.da
 
     env.step = step_with_sync
 
-    model.learn(total_timesteps=1000000)
+    model.learn(total_timesteps=1500000)
 
 model.save("PPO_Robot_3")
 print("✅ Done Training.")
