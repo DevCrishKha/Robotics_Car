@@ -17,7 +17,7 @@ model_path = Path(__file__).parent / "assets" / "robot.xml"
 model = mujoco.MjModel.from_xml_path(str(model_path))
 data = mujoco.MjData(model)
 
-NN = PPO.load("PPO_Robot.zip")
+NN = PPO.load("PPO_Robot_4.zip")
 
 #
 #   DEFINE GLOBAL VARIABLES AND MJCF ENTITIES HERE

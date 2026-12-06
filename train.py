@@ -46,7 +46,7 @@ with viewer.launch_passive(env.envs[0].unwrapped.model, env.envs[0].unwrapped.da
 
     model.learn(total_timesteps=1500000)
 
-model.save("PPO_Robot_3")
+model.save("PPO_Robot_4")
 print("✅ Done Training.")
 
 # </{<< Training With Simulation >>}>

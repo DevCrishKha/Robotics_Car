@@ -10,7 +10,7 @@ In this version:
 4. total_timesteps = 1500000
    n_evs = 5
 
-5. Name PPO_Robot_3 (Sorry the last version is PPO_Robot not PPO_Robot_3)
+5. Name PPO_Robot_4 (Sorry the last version is PPO_Robot not PPO_Robot_3)
 
 Calculating distance-step-reward
 
