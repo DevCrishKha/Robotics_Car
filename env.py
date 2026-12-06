@@ -48,7 +48,7 @@ class RobotEnv(gym.Env):
         #         The input to the Neural Network
         #--------------------------------------------------------
         self.observation_space = spaces.Box(
-            shape = (9,),
+            shape = (13,),
             low = -np.inf,
             high = np.inf,
             dtype = np.float32
@@ -138,12 +138,12 @@ class RobotEnv(gym.Env):
         reward = -self.angle
         
         # When angle < 0.2 add reward as distance closes & motivate motors to move in same direction
-        if self.angle <= 0.02:
+        if self.angle <= 0.05:
             reward += 5
             print(f"\nAngle < 0.02")
             reward += self.step_distance
             reward -= np.abs(action[0] - action[1])*2
-            reward += np.abs(action[0] + action[1])
+            reward += np.abs(action[0] + action[1])*4
         # When angle > 0.2 motivate motors to move in opposite direction 
         else:
             reward += np.abs(action[0] - action[1])
@@ -185,6 +185,8 @@ class RobotEnv(gym.Env):
             self.data.xpos[self.chassis_id][:2],
             self.data.xpos[self.target_id][:2],
             np.array([self.angle, self.distance, self.step_distance], dtype=np.float32),
+            self.data.xpos[self.front_right_id][:2] - self.data.xpos[self.rear_right_id][:2],   # Car Vector
+            self.data.xpos[self.target_id][:2] - self.data.xpos[self.chassis_id][:2]    # Target Vector
         ]).astype(np.float32)
 
     #     </{<< .get_obsrvation() >>}>

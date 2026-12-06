@@ -1,6 +1,9 @@
 In this version:
+0. Observation space is increased by 4 car-vector and target-vector is added 
+   The positive reward for forward-movement torque is increase by *4
+
 1. We are adding angle-reward along with its actuator-force reward first
-   Then as angle < 0.2 we add positive step-distance-reward & negative actuatorf-force reward for spin to motivated it not to spin and inc the angle after angle is decreased
+   Then as angle < 0.2 we add positive step-distance-reward & negative actuatorf-force reward for spin to motivated it not to spin and inc the angle after angle is decreased.
 
 2. Then as distance < 0.5 give huge reward +100
 
