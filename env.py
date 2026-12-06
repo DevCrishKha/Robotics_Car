@@ -132,7 +132,6 @@ class RobotEnv(gym.Env):
         self.angle = np.abs(get_angle_between(car_vector, target_vector))
 
         reward = -self.angle
-        reward -= self.distance
         
         # When angle < 0.2 add reward as distance closes & motivate motors to move in same direction
         if self.angle <= 0.02:
@@ -144,7 +143,7 @@ class RobotEnv(gym.Env):
         else:
             reward += np.abs(action[0] - action[1])
 
-        print(f"step_count: {self.step_count}, angle-reward: {-self.angle}, torque-reward: {np.abs(action[0] - action[1])}, reward: {reward}")
+        print(f"step_count: {self.step_count}, angle-reward: {-self.angle}, spin-torque-reward: {np.abs(action[0] - action[1])}, forward-torque-reward: {np.abs(action[0] + action[1])}, reward: {reward}")
         
         '''
             TERMINATED CONDITION
