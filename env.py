@@ -5,7 +5,7 @@ import numpy as np
 from pathlib import Path 
 import random
 
-model_path = Path(__file__).parent / "assets" / "robot.xml"
+model_path = Path(__file__).parent / "robot.xml"
 
 #         ANYTHING ELSE 
 #       TO BE DECLARED GLOBALLY
@@ -124,7 +124,7 @@ class RobotEnv(gym.Env):
             mujoco.mj_step(self.model, self.data)
 
         ''' 
-            CALCULATE ALL THE REWARDS AFTER YOU RUNNING mj_steps
+            CALCULATE ALL THE REWARDS & PROGRESS AFTER YOU RUNNING mj_steps
         '''
         car_vector = self.data.xpos[self.front_right_id] - self.data.xpos[self.rear_right_id]
         target_vector = self.data.xpos[self.target_id] - self.data.xpos[self.chassis_id]

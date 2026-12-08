@@ -2,42 +2,16 @@
   "name": "Auzy-Keyword-Marker",
   "fileName": "simulate.py",
   "fileUri": "file:///c%3A/Users/DEV%20CRISH/Desktop/Mujoco/Car-2/simulate.py",
-  "savedAt": "2026-12-06T19:49:56.454Z",
+  "savedAt": "2026-12-08T10:05:13.580Z",
   "tags": [
     {
-      "id": "tag_1796286720928_j8pkl",
-      "word": "import mujoco\r\nimport mujoco.viewer\r\nimport numpy as np\r\nimport time\r\nfrom pathlib import Path\r\nfrom stable_baselines3 import PPO\r\n\r\nmodel_path = Path(__file__).parent / \"assets\" / \"robot.xml\"\r\n\r\n\r\n#---------------------------------------------------------------------------------------------\r\n#                 Defining the entiites\r\n#               \r\n#               <{<< Global Entities >>}>\r\n#---------------------------------------------------------------------------------------------\r\n\r\nmodel = mujoco.MjModel.from_xml_path(str(model_path))\r\ndata = mujoco.MjData(model)\r\n\r\nNN = PPO.load(\"PPO_Robot_4.zip\")\r\n\r\n#\r\n#   DEFINE GLOBAL VARIABLES AND MJCF ENTITIES HERE\r\n#        ALSO DEFINE DEFAULT ENTITIES HERE\r\n#\r\nforward = 0\r\nturn = 0\r\n\r\n#\r\n#       DEFINE EXTRA FUNCTIONS HERE\r\n#    LIKE CREATING RANDOM TARGET OR ETC\r\n#\r\ndef get_random_target(model, data):\r\n    pass\r\n\r\n\r\ndef get_observation(model, data, target, forward, turn, etc):\r\n    \r\n    return np.concatenate([\r\n    #    \r\n    # DEFINE OTHER INPUTS TO THE NN HERE\r\n    #    \r\n        np.array([etc])\r\n\r\n    ], dtype=np.float32)\r\n\r\n#               </{<< Global Entities >>}> \r\n#-------------------------------------------------------------------------------------------------\r\n\r\n# <{<< Viewer loop() >>}>\r\nwith mujoco.viewer.launch_passive(model, data) as viewer:\r\n    step_count = 0\r\n    target, old_distance = get_random_target(Max_Dist=10)\r\n    observation = get_observation(model, data)\r\n\r\n    while viewer.is_running():\r\n\r\n        action, _ = NN.predict(observation, deterministic=True)\r\n\r\n        #\r\n        #   ASSIGN action to data.ctrl[] HERE\r\n        #\r\n\r\n        for _ in range(10):\r\n            mujoco.mj_step(model, data)\r\n\r\n        step_count += 1\r\n\r\n        #\r\n        #   COMPUTE R_progress OR ANY OTHER VALUE AFTER THE SIMULATION RUNs\r\n        #          WHICH THE NN NEEDS AS INPUT IN THE NEXT ROUND \r\n        #      LIKE old_Distance - current_distance, R_Progress, etc\r\n        #\r\n\r\n        # Reset after terminated or truncated\r\n        distance = 0\r\n        if step_count >= 300 or np.linalg.norm(distance) <= 0.05:\r\n            mujoco.mj_resetData(model, data)\r\n            target, old_distance = get_random_target(model, data)\r\n            step_count = 0\r\n\r\n        viewer.sync()\r\n        time.sleep(0.002*10)\r\n\r\n\r\n# </{<< Viewer loop() >>}>",
-      "title": "Assign NN actions to data.ctrl[] for Sim to run",
+      "id": "tag_1796721813522_v0drv",
+      "word": "PPO_Robot_4",
+      "title": "NN name",
       "range": {
-        "startLine": 0,
-        "startCharacter": 0,
-        "endLine": 85,
-        "endCharacter": 26
-      },
-      "category": "code-block",
-      "description": ""
-    },
-    {
-      "id": "tag_1796286793911_71bi2",
-      "word": "import mujoco\r\nimport mujoco.viewer\r\nimport numpy as np\r\nimport time\r\nfrom pathlib import Path\r\nfrom stable_baselines3 import PPO\r\n\r\nmodel_path = Path(__file__).parent / \"assets\" / \"robot.xml\"\r\n\r\n\r\n#---------------------------------------------------------------------------------------------\r\n#                 Defining the entiites\r\n#               \r\n#               <{<< Global Entities >>}>\r\n#---------------------------------------------------------------------------------------------\r\n\r\nmodel = mujoco.MjModel.from_xml_path(str(model_path))\r\ndata = mujoco.MjData(model)\r\n\r\nNN = PPO.load(\"PPO_Robot_4.zip\")\r\n\r\n#\r\n#   DEFINE GLOBAL VARIABLES AND MJCF ENTITIES HERE\r\n#        ALSO DEFINE DEFAULT ENTITIES HERE\r\n#\r\nforward = 0\r\nturn = 0\r\n\r\n#\r\n#       DEFINE EXTRA FUNCTIONS HERE\r\n#    LIKE CREATING RANDOM TARGET OR ETC\r\n#\r\ndef get_random_target(model, data):\r\n    pass\r\n\r\n\r\ndef get_observation(model, data, target, forward, turn, etc):\r\n    \r\n    return np.concatenate([\r\n    #    \r\n    # DEFINE OTHER INPUTS TO THE NN HERE\r\n    #    \r\n        np.array([etc])\r\n\r\n    ], dtype=np.float32)\r\n\r\n#               </{<< Global Entities >>}> \r\n#-------------------------------------------------------------------------------------------------\r\n\r\n# <{<< Viewer loop() >>}>\r\nwith mujoco.viewer.launch_passive(model, data) as viewer:\r\n    step_count = 0\r\n    target, old_distance = get_random_target(Max_Dist=10)\r\n    observation = get_observation(model, data)\r\n\r\n    while viewer.is_running():\r\n\r\n        action, _ = NN.predict(observation, deterministic=True)\r\n\r\n        #\r\n        #   ASSIGN action to data.ctrl[] HERE\r\n        #\r\n\r\n        for _ in range(10):\r\n            mujoco.mj_step(model, data)\r\n\r\n        step_count += 1\r\n\r\n        #\r\n        #   COMPUTE R_progress OR ANY OTHER VALUE AFTER THE SIMULATION RUNs\r\n        #          WHICH THE NN NEEDS AS INPUT IN THE NEXT ROUND \r\n        #      LIKE old_Distance - current_distance, R_Progress, etc\r\n        #\r\n\r\n        # Reset after terminated or truncated\r\n        distance = 0\r\n        if step_count >= 300 or np.linalg.norm(distance) <= 0.05:\r\n            mujoco.mj_resetData(model, data)\r\n            target, old_distance = get_random_target(model, data)\r\n            step_count = 0\r\n\r\n        viewer.sync()\r\n        time.sleep(0.002*10)\r\n\r\n\r\n# </{<< Viewer loop() >>}>",
-      "title": "Compute Observation Values after Sim runs",
-      "range": {
-        "startLine": 0,
-        "startCharacter": 0,
-        "endLine": 85,
-        "endCharacter": 26
-      },
-      "category": "code-block",
-      "description": "Compute observation values after the simulation runs. mj_steps=10.\n\nAssign actions that are returned from the NN to data.ctrl[] for the simulation to start. Define the required entities in the global variable like MJCF entities, etc before assigning actions to controls in here. Keep the code clean in the loop. This runs iniside the viewer loop after this mj_steps=10 runs"
-    },
-    {
-      "id": "tag_1796287398458_qxpcl",
-      "word": "import mujoco\r\nimport mujoco.viewer\r\nimport numpy as np\r\nimport time\r\nfrom pathlib import Path\r\nfrom stable_baselines3 import PPO\r\n\r\nmodel_path = Path(__file__).parent / \"assets\" / \"robot.xml\"\r\n\r\n\r\n#---------------------------------------------------------------------------------------------\r\n#                 Defining the entiites\r\n#               \r\n#               <{<< Global Entities >>}>\r\n#---------------------------------------------------------------------------------------------\r\n\r\nmodel = mujoco.MjModel.from_xml_path(str(model_path))\r\ndata = mujoco.MjData(model)\r\n\r\nNN = PPO.load(\"PPO_Robot_4.zip\")\r\n\r\n#\r\n#   DEFINE GLOBAL VARIABLES AND MJCF ENTITIES HERE\r\n#        ALSO DEFINE DEFAULT ENTITIES HERE\r\n#\r\nforward = 0\r\nturn = 0\r\n\r\n#\r\n#       DEFINE EXTRA FUNCTIONS HERE\r\n#    LIKE CREATING RANDOM TARGET OR ETC\r\n#\r\ndef get_random_target(model, data):\r\n    pass\r\n\r\n\r\ndef get_observation(model, data, target, forward, turn, etc):\r\n    \r\n    return np.concatenate([\r\n    #    \r\n    # DEFINE OTHER INPUTS TO THE NN HERE\r\n    #    \r\n        np.array([etc])\r\n\r\n    ], dtype=np.float32)\r\n\r\n#               </{<< Global Entities >>}> \r\n#-------------------------------------------------------------------------------------------------\r\n\r\n# <{<< Viewer loop() >>}>\r\nwith mujoco.viewer.launch_passive(model, data) as viewer:\r\n    step_count = 0\r\n    target, old_distance = get_random_target(Max_Dist=10)\r\n    observation = get_observation(model, data)\r\n\r\n    while viewer.is_running():\r\n\r\n        action, _ = NN.predict(observation, deterministic=True)\r\n\r\n        #\r\n        #   ASSIGN action to data.ctrl[] HERE\r\n        #\r\n\r\n        for _ in range(10):\r\n            mujoco.mj_step(model, data)\r\n\r\n        step_count += 1\r\n\r\n        #\r\n        #   COMPUTE R_progress OR ANY OTHER VALUE AFTER THE SIMULATION RUNs\r\n        #          WHICH THE NN NEEDS AS INPUT IN THE NEXT ROUND \r\n        #      LIKE old_Distance - current_distance, R_Progress, etc\r\n        #\r\n\r\n        # Reset after terminated or truncated\r\n        distance = 0\r\n        if step_count >= 300 or np.linalg.norm(distance) <= 0.05:\r\n            mujoco.mj_resetData(model, data)\r\n            target, old_distance = get_random_target(model, data)\r\n            step_count = 0\r\n\r\n        viewer.sync()\r\n        time.sleep(0.002*10)\r\n\r\n\r\n# </{<< Viewer loop() >>}>",
-      "title": "Name of Trainned Model zip",
-      "range": {
-        "startLine": 0,
-        "startCharacter": 0,
-        "endLine": 85,
+        "startLine": 19,
+        "startCharacter": 15,
+        "endLine": 19,
         "endCharacter": 26
       },
       "category": "variable",
@@ -45,31 +19,133 @@
       "description": ""
     },
     {
-      "id": "tag_1796289036884_s6ub0",
-      "word": "import mujoco\r\nimport mujoco.viewer\r\nimport numpy as np\r\nimport time\r\nfrom pathlib import Path\r\nfrom stable_baselines3 import PPO\r\n\r\nmodel_path = Path(__file__).parent / \"assets\" / \"robot.xml\"\r\n\r\n\r\n#---------------------------------------------------------------------------------------------\r\n#                 Defining the entiites\r\n#               \r\n#               <{<< Global Entities >>}>\r\n#---------------------------------------------------------------------------------------------\r\n\r\nmodel = mujoco.MjModel.from_xml_path(str(model_path))\r\ndata = mujoco.MjData(model)\r\n\r\nNN = PPO.load(\"PPO_Robot_4.zip\")\r\n\r\n#\r\n#   DEFINE GLOBAL VARIABLES AND MJCF ENTITIES HERE\r\n#        ALSO DEFINE DEFAULT ENTITIES HERE\r\n#\r\nforward = 0\r\nturn = 0\r\n\r\n#\r\n#       DEFINE EXTRA FUNCTIONS HERE\r\n#    LIKE CREATING RANDOM TARGET OR ETC\r\n#\r\ndef get_random_target(model, data):\r\n    pass\r\n\r\n\r\ndef get_observation(model, data, target, forward, turn, etc):\r\n    \r\n    return np.concatenate([\r\n    #    \r\n    # DEFINE OTHER INPUTS TO THE NN HERE\r\n    #    \r\n        np.array([etc])\r\n\r\n    ], dtype=np.float32)\r\n\r\n#               </{<< Global Entities >>}> \r\n#-------------------------------------------------------------------------------------------------\r\n\r\n# <{<< Viewer loop() >>}>\r\nwith mujoco.viewer.launch_passive(model, data) as viewer:\r\n    step_count = 0\r\n    target, old_distance = get_random_target(Max_Dist=10)\r\n    observation = get_observation(model, data)\r\n\r\n    while viewer.is_running():\r\n\r\n        action, _ = NN.predict(observation, deterministic=True)\r\n\r\n        #\r\n        #   ASSIGN action to data.ctrl[] HERE\r\n        #\r\n\r\n        for _ in range(10):\r\n            mujoco.mj_step(model, data)\r\n\r\n        step_count += 1\r\n\r\n        #\r\n        #   COMPUTE R_progress OR ANY OTHER VALUE AFTER THE SIMULATION RUNs\r\n        #          WHICH THE NN NEEDS AS INPUT IN THE NEXT ROUND \r\n        #      LIKE old_Distance - current_distance, R_Progress, etc\r\n        #\r\n\r\n        # Reset after terminated or truncated\r\n        distance = 0\r\n        if step_count >= 300 or np.linalg.norm(distance) <= 0.05:\r\n            mujoco.mj_resetData(model, data)\r\n            target, old_distance = get_random_target(model, data)\r\n            step_count = 0\r\n\r\n        viewer.sync()\r\n        time.sleep(0.002*10)\r\n\r\n\r\n# </{<< Viewer loop() >>}>",
-      "title": "If Terminated/Truncated",
+      "id": "tag_1796722037195_0xj2n",
+      "word": "distance < 0.5",
+      "title": "Terminated Condition in Simulation.py",
       "range": {
-        "startLine": 0,
+        "startLine": 119,
+        "startCharacter": 33,
+        "endLine": 119,
+        "endCharacter": 47
+      },
+      "category": "variable",
+      "variableSubType": "Input",
+      "description": ""
+    },
+    {
+      "id": "tag_1796722050979_fr6br",
+      "word": "step_count >= 1000",
+      "title": "Truncated Condition in Simulation.py",
+      "range": {
+        "startLine": 119,
+        "startCharacter": 11,
+        "endLine": 119,
+        "endCharacter": 29
+      },
+      "category": "variable",
+      "variableSubType": "Input",
+      "description": ""
+    },
+    {
+      "id": "tag_1796721555049_cujkv",
+      "word": "#\r\n#   DEFINE GLOBAL VARIABLES AND MJCF ENTITIES HERE\r\n#        ALSO DEFINE DEFAULT ENTITIES HERE\r\n#\r\nchassis_id = model.body(\"chassis\").id  \r\ntarget_id = model.body(\"target\").id\r\nfront_right_id = model.body(\"front_right_wheel\").id\r\nrear_right_id = model.body(\"rear_right_wheel\").id\r\n\r\ncar_vector = data.xpos[front_right_id] - data.xpos[rear_right_id]\r\ntarget_vector = data.xpos[target_id] - data.xpos[chassis_id]\r\n\r\ndistance = np.positive(np.linalg.norm(car_vector[:2] - target_vector[:2]))\r\n\r\nangle = np.positive(get_angle_between(car_vector, target_vector))\r\n\r\nold_distance = distance  \r\n\r\nstep_distance = old_distance - distance",
+      "title": "Define Global Variables",
+      "range": {
+        "startLine": 46,
         "startCharacter": 0,
-        "endLine": 85,
-        "endCharacter": 26
+        "endLine": 64,
+        "endCharacter": 39
       },
       "category": "code-block",
       "description": ""
     },
     {
-      "id": "tag_1796383866936_gvtcp",
-      "word": "import mujoco\r\nimport mujoco.viewer\r\nimport numpy as np\r\nimport time\r\nfrom pathlib import Path\r\nfrom stable_baselines3 import PPO\r\n\r\nmodel_path = Path(__file__).parent / \"assets\" / \"robot.xml\"\r\n\r\n\r\n#---------------------------------------------------------------------------------------------\r\n#                 Defining the entiites\r\n#               \r\n#               <{<< Global Entities >>}>\r\n#---------------------------------------------------------------------------------------------\r\n\r\nmodel = mujoco.MjModel.from_xml_path(str(model_path))\r\ndata = mujoco.MjData(model)\r\n\r\nNN = PPO.load(\"PPO_Robot_4.zip\")\r\n\r\n#\r\n#   DEFINE GLOBAL VARIABLES AND MJCF ENTITIES HERE\r\n#        ALSO DEFINE DEFAULT ENTITIES HERE\r\n#\r\nforward = 0\r\nturn = 0\r\n\r\n#\r\n#       DEFINE EXTRA FUNCTIONS HERE\r\n#    LIKE CREATING RANDOM TARGET OR ETC\r\n#\r\ndef get_random_target(model, data):\r\n    pass\r\n\r\n\r\ndef get_observation(model, data, target, forward, turn, etc):\r\n    \r\n    return np.concatenate([\r\n    #    \r\n    # DEFINE OTHER INPUTS TO THE NN HERE\r\n    #    \r\n        np.array([etc])\r\n\r\n    ], dtype=np.float32)\r\n\r\n#               </{<< Global Entities >>}> \r\n#-------------------------------------------------------------------------------------------------\r\n\r\n# <{<< Viewer loop() >>}>\r\nwith mujoco.viewer.launch_passive(model, data) as viewer:\r\n    step_count = 0\r\n    target, old_distance = get_random_target(Max_Dist=10)\r\n    observation = get_observation(model, data)\r\n\r\n    while viewer.is_running():\r\n\r\n        action, _ = NN.predict(observation, deterministic=True)\r\n\r\n        #\r\n        #   ASSIGN action to data.ctrl[] HERE\r\n        #\r\n\r\n        for _ in range(10):\r\n            mujoco.mj_step(model, data)\r\n\r\n        step_count += 1\r\n\r\n        #\r\n        #   COMPUTE R_progress OR ANY OTHER VALUE AFTER THE SIMULATION RUNs\r\n        #          WHICH THE NN NEEDS AS INPUT IN THE NEXT ROUND \r\n        #      LIKE old_Distance - current_distance, R_Progress, etc\r\n        #\r\n\r\n        # Reset after terminated or truncated\r\n        distance = 0\r\n        if step_count >= 300 or np.linalg.norm(distance) <= 0.05:\r\n            mujoco.mj_resetData(model, data)\r\n            target, old_distance = get_random_target(model, data)\r\n            step_count = 0\r\n\r\n        viewer.sync()\r\n        time.sleep(0.002*10)\r\n\r\n\r\n# </{<< Viewer loop() >>}>",
-      "title": "Define Global Variable & MJCF Entities outside viewer loop",
+      "id": "tag_1796721619029_jhopw",
+      "word": "def get_observation(model, data):\r\n    return np.concatenate([\r\n        np.array([data.actuator_force[0], data.actuator_force[1]], dtype=np.float32),\r\n        data.xpos[chassis_id][:2],\r\n        data.xpos[target_id][:2],\r\n        np.array([angle, distance, step_distance], dtype=np.float32),\r\n        data.xpos[front_right_id][:2] - data.xpos[rear_right_id][:2],   # Car Vector\r\n        data.xpos[target_id][:2] - data.xpos[chassis_id][:2]    # Target Vector\r\n    ]).astype(np.float32)",
+      "title": "Get Observation",
       "range": {
-        "startLine": 0,
+        "startLine": 67,
         "startCharacter": 0,
-        "endLine": 85,
+        "endLine": 75,
+        "endCharacter": 25
+      },
+      "category": "code-block",
+      "description": ""
+    },
+    {
+      "id": "tag_1796721640074_1l93r",
+      "word": "        action, _ = NN.predict(observation, deterministic=True)\r\n        #\r\n        #   ASSIGN action to data.ctrl[] HERE\r\n        #\r\n        data.ctrl[0] = action[0]*8\r\n        data.ctrl[1] = action[1]*8",
+      "title": "Assign NN Actions to data.ctrl[]",
+      "range": {
+        "startLine": 88,
+        "startCharacter": 0,
+        "endLine": 93,
+        "endCharacter": 34
+      },
+      "category": "code-block",
+      "description": ""
+    },
+    {
+      "id": "tag_1796721680787_wm8yt",
+      "word": "\r\n        ''' \r\n            CALCULATE ALL THE REWARDS & PROGRESS AFTER SIM runs\r\n        '''\r\n        car_vector = data.xpos[front_right_id] - data.xpos[rear_right_id]\r\n        target_vector = data.xpos[target_id] - data.xpos[chassis_id]\r\n\r\n        distance = np.positive(np.linalg.norm(car_vector[:2] - target_vector[:2]))\r\n\r\n        angle = np.abs(get_angle_between(car_vector, target_vector))\r\n\r\n        step_distance = old_distance - distance",
+      "title": "Compute R_Progress after SIM runs",
+      "range": {
+        "startLine": 100,
+        "startCharacter": 0,
+        "endLine": 111,
+        "endCharacter": 47
+      },
+      "category": "code-block",
+      "description": ""
+    },
+    {
+      "id": "tag_1796723763932_mxz05",
+      "word": "#\r\n#       DEFINE EXTRA FUNCTIONS HERE\r\n#    LIKE CREATING RANDOM TARGET OR ETC\r\n#\r\ndef get_random_target():\r\n    theta = np.random.uniform(0, 2 * np.pi)\r\n    r = np.sqrt(np.random.uniform(2**2, 5**2))  # uniform in r²\r\n    x = r * np.sin(theta)\r\n    y = r * np.cos(theta)\r\n    return x, y\r\n\r\n\r\ndef get_angle_between(v1, v2):\r\n    a = v1[:2]\r\n    b = v2[:2]\r\n    \"\"\"Guard against zero-length vectors:\"\"\"\r\n    norm_a = np.linalg.norm(a)\r\n    norm_b = np.linalg.norm(b)\r\n    if norm_a == 0 or norm_b == 0:\r\n        return 0.0\r\n    \"\"\"Signed angle from a to b in radians, (-π, π].\"\"\"\r\n    cos_theta = np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b))\r\n    sin_theta = a[0] * b[1] - a[1] * b[0]  # 2D cross product\r\n    return np.arctan2(sin_theta, cos_theta)",
+      "title": "Define Extra Functions",
+      "range": {
+        "startLine": 21,
+        "startCharacter": 0,
+        "endLine": 44,
+        "endCharacter": 43
+      },
+      "category": "code-block",
+      "description": ""
+    },
+    {
+      "id": "tag_1796721702619_9k9sp",
+      "word": "        '''\r\n        Termination Truncation\r\n        '''\r\n        if step_count >= 1000 or distance < 0.5:\r\n            mujoco.mj_resetData(model, data)\r\n            mujoco.mj_forward(model, data)\r\n            x, y = get_random_target()\r\n            model.body(\"target\").pos = np.array([x, y, 0.05])\r\n            step_count = 0",
+      "title": "Terminated / Truncated",
+      "range": {
+        "startLine": 116,
+        "startCharacter": 0,
+        "endLine": 124,
         "endCharacter": 26
       },
       "category": "code-block",
-      "description": "Define Global Variable & MJCF Entities outside the viewer loop"
+      "description": ""
     }
   ],
-  "wires": []
+  "wires": [
+    {
+      "id": "wire_1796722410938_azrd3",
+      "sourceTagId": "tag_1796721781757_knjvy",
+      "targetTagId": "tag_1796721813522_v0drv",
+      "sourceFile": "train.py",
+      "targetFile": "simulate.py"
+    },
+    {
+      "id": "wire_1796722418548_5xuyh",
+      "sourceTagId": "tag_1796721911684_gk2mk",
+      "targetTagId": "tag_1796722037195_0xj2n",
+      "sourceFile": "env.py",
+      "targetFile": "simulate.py"
+    },
+    {
+      "id": "wire_1796722422618_v2quk",
+      "sourceTagId": "tag_1796721946156_r3gln",
+      "targetTagId": "tag_1796722050979_fr6br",
+      "sourceFile": "env.py",
+      "targetFile": "simulate.py"
+    }
+  ]
 }
